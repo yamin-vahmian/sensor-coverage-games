@@ -22,7 +22,7 @@ I tested these rules on 160 random games with 3–6 sensors and 2 or 3 actions p
 
 ## Main findings
 
-Allowing sensors to choose actions slightly below their best payoff improved average welfare in games with inefficient Nash equilibria. The sensors spent fewer of the final updates at a worst equilibrium, even though they sometimes visited it more often. Across all 160 games, the highest mean normalized welfare was 97.13% at $\lambda = 0.06$, compared with 96.64% under best response. Larger tolerances reduced welfare.
+Allowing sensors to choose actions slightly below their best payoff improved average welfare in games with inefficient Nash equilibria. The sensors spent fewer of the final updates at a worst equilibrium, even though a larger fraction of runs reached it at least once. Across all 160 games, the highest mean normalized welfare was 97.13% at $\lambda = 0.06$, compared with 96.64% under best response. Larger tolerances reduced welfare.
 
 ## Running the code
 
