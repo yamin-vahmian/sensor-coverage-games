@@ -1,14 +1,14 @@
 from pathlib import Path
 
 from matplotlib import pyplot as plt
-from plot_welfare_vs_lambda import LAMBDAS, SENSORS, load_welfare
+from plot_welfare_vs_lambda import SENSORS, load_welfare
 
 
 def plot_welfare(welfare_by_group):
     styles = (
         (0, "BR (λ = 0)", "#0072B2", "o"),
-        (LAMBDAS[1], "ABRA (λ = 0.05)", "#D55E00", "s"),
-        (LAMBDAS[3], "ABRA (λ = 0.20)", "#009E73", "^"),
+        (0.05, "ABRA (λ = 0.05)", "#D55E00", "s"),
+        (0.20, "ABRA (λ = 0.20)", "#009E73", "^"),
         (1, "ABRA (λ = 1)", "#7B3294", "D"),
     )
     figure, panels = plt.subplots(1, 2, figsize=(10, 4.6), sharey=True)

@@ -112,9 +112,9 @@ def collect_metrics():
     return classifications, metrics
 
 
-def summarize(metrics):
+def summarize(metrics, lambdas=LAMBDAS):
     summary = []
-    for value in LAMBDAS:
+    for value in lambdas:
         games = [row for row in metrics if row["tolerance"] == value]
         inefficient = [row for row in games if row["inefficient"]]
         efficient = [row for row in games if not row["inefficient"]]

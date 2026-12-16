@@ -4,9 +4,7 @@
 CS 5730 – Algorithmic Game Theory  
 University of Colorado Colorado Springs · Fall 2026
 
-## Overview
-
-This project compares Best Response (BR) and uniform approximate best response (ABRA) in sensor coverage games. I use three- and four-sensor baseline games to illustrate the dynamics and 160 random games to study how payoff tolerance affects welfare and visits to inefficient equilibria.
+This project compares Best Response (BR) and uniform approximate best response (ABRA) in sensor coverage games. I use three- and four-sensor baseline games to illustrate the dynamics and 160 random games to study the effect of payoff tolerance.
 
 ## Research questions
 
@@ -26,7 +24,7 @@ The random-game design has 20 games for each combination of 3–6 sensors and 2 
 
 Of the 160 games, 65 had an inefficient PNE and 95 had only socially optimal PNE. Across all games, BR averaged 96.64% of optimal welfare. The highest observed mean among the 14 tested settings was 97.13% at $\lambda = 0.06$. On the 65 games with an inefficient PNE, that setting averaged 94.05%, compared with 91.73% under BR. BR averaged 100.00% on the games with only optimal PNE, and the largest tolerances reduced mean welfare. The mean worst and best PNE welfare benchmarks were 95.33% and 97.65% across all games, and 88.51% and 94.21% among games with an inefficient PNE.
 
-Welfare and occupancy use updates 1501–2000. Reach measures whether a trial visits any tied worst PNE at least once during updates 1–2000. Both measures exclude the initial profile. On the 65 inefficient-PNE games, BR reached a worst PNE in 71.78% of trials and spent 71.78% of the final updates there. At $\lambda = 0.06$, reach was 74.49% and occupancy was 41.82%. In these runs, reaching a worst equilibrium and spending time there were different outcomes.
+Welfare and occupancy use updates 1501–2000. Reach measures whether a trial visits any tied worst PNE at least once during updates 1–2000. Both measures exclude the initial profile. On the 65 inefficient-PNE games, BR reached a worst PNE in 71.78% of trials and spent 71.78% of the final updates there. At $\lambda = 0.06$, reach was 74.49% and occupancy was 41.82%.
 
 ## Reproduction
 
@@ -45,7 +43,7 @@ python3 -Bu src/low_tolerance.py
 
 The last two commands rerun the six- and fourteen-setting simulations and regenerate their CSVs under `results/`. The extended sweep runs 224,000 trajectories and takes several minutes.
 
-To regenerate the figures from the saved CSVs, use Python 3.13 and install Matplotlib in a virtual environment. These plotting commands use the saved welfare, occupancy, and reach values.
+Regenerate the figures from the saved CSVs with Python 3.13 and Matplotlib. Plotting does not rerun the simulations.
 
 ```sh
 plot_env="$(mktemp -d)"

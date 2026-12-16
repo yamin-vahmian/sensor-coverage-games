@@ -7,7 +7,7 @@ from statistics import mean
 from random_game_analysis import analyze_game, has_inefficient_equilibrium, welfare_summary
 from random_games import generate_game_groups
 from supplemental_analysis import LAMBDAS as ORIGINAL_LAMBDAS
-from supplemental_analysis import SUMMARY_COLUMNS, eligible_profiles, save_csv, simulate
+from supplemental_analysis import SUMMARY_COLUMNS, eligible_profiles, save_csv, simulate, summarize
 
 
 EXTRA_LAMBDAS = ("0.01", "0.02", "0.03", "0.04", "0.06", "0.07", "0.08", "0.09")
@@ -72,23 +72,6 @@ def collect_results():
     return metrics, trajectory_counts
 
 
-def summarize(metrics):
-    summary = []
-    for value in LAMBDAS:
-        games = [row for row in metrics if row["tolerance"] == value]
-        inefficient = [row for row in games if row["inefficient"]]
-        efficient = [row for row in games if not row["inefficient"]]
-        summary.append(dict(zip(SUMMARY_COLUMNS, (
-            value,
-            mean(row["welfare"] for row in games),
-            mean(row["welfare"] for row in inefficient),
-            mean(row["welfare"] for row in efficient),
-            mean(row["reach"] for row in inefficient),
-            mean(row["occupancy"] for row in inefficient),
-        ))))
-    return summary
-
-
 def verify_original_results(results, metrics, summary):
     original = {
         (str(row["seed"]), row["tolerance"]): row
@@ -143,7 +126,7 @@ def print_results(summary):
 if __name__ == "__main__":
     results = Path(__file__).resolve().parents[1] / "results"
     metrics, trajectory_counts = collect_results()
-    summary = summarize(metrics)
+    summary = summarize(metrics, LAMBDAS)
     match = verify_original_results(results, metrics, summary)
     save_csv("sweep_games.csv", GAME_COLUMNS, metrics)
     save_csv("sweep_summary.csv", SUMMARY_COLUMNS, summary)
